@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Гороскоп для Весов</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #f9f3e6, #e8dccc);
+      font-family: 'Georgia', serif;
+      text-align: center;
+      padding: 40px 20px;
+      color: #4a3c30;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 70% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 50% 60%, #fff, transparent),
+        radial-gradient(2px 2px at 90% 80%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 10% 75%, #fff, transparent);
+      opacity: 0.4;
+      animation: twinkle 4s infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; }
+      100% { opacity: 0.6; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+      opacity: 0;
+    }
+
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 20px;
+      color: #8b6b3d;
+    }
+    .sign {
+      font-size: 5em;
+      margin: 10px 0;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .forecast {
+      font-size: 1.1em;
+      line-height: 1.6;
+      margin: 30px 0;
+    }
+
+    .btn {
+      background: #d4b98a;
+      color: #3a2e1f;
+      border: none;
+      padding: 12px 30px;
+      margin: 10px;
+      font-size: 1.1em;
+      cursor: pointer;
+      border-radius: 30px;
+      transition: all 0.3s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .btn:hover {
+      background: #c2a673;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    #response, #time-step, #custom-time-form {
+      margin-top: 25px;
+      font-weight: bold;
+      min-height: 24px;
+    }
+
+    #time-step, #custom-time-form {
+      display: none;
+    }
+
+    input[type="time"], input[type="text"] {
+      padding: 10px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="sign fade-in">♎</div>
+  <h1 class="fade-in delay-1">Гороскоп для Весов на 29 декабря 2025</h1>
+
+  <div class="forecast fade-in delay-2">
+    Звёзды выстроились в редкую конфигурацию. Венера, ваша управительница, шепчет:  
+    <strong>«го в синицу»</strong>.  
+    Баланс, гармония и уют ждут тебя в одном месте —  
+    <em>«Синица»</em>.  
+    Это не просто совет. Это судьба.
+  </div>
+
+  <div class="fade-in delay-3">
+    <button class="btn" onclick="step1('да')">Да, иду в Синицу</button>
+    <button class="btn" onclick="step1('нет')">Нет</button>
+  </div>
+
+  <div id="response"></div>
+
+  <div id="time-step">
+    <p>Супер! Как обычно — в 17:00?</p>
+    <button class="btn" onclick="confirmTime('17:00')">Да, в 17:00</button>
+    <button class="btn" onclick="showCustomTime()">Предложить своё время</button>
+  </div>
+
+  <div id="custom-time-form">
+    <p>Как тебя зовут?</p>
+    <input type="text" id="user-name" placeholder="Имя" maxlength="20">
+    <p>Во сколько удобно?</p>
+    <input type="time" id="user-time" value="17:00">
+    <br><br>
+    <button class="btn" onclick="submitCustomTime()">Отправить</button>
+  </div>
+
+  <script>
+    function step1(answer) {
+      const response = document.getElementById('response');
+      if (answer === 'да') {
+        response.innerHTML = '';
+        showElement('time-step');
+      } else {
+        response.innerHTML = 'Ты уверен?.. Венера говорит: «Подумай ещё раз» 🌙';
+        setTimeout(() => {
+          if (confirm('Звёзды настаивают: ТОЧНО нет?')) {
+            step1('нет');
+          }
+        }, 3000);
+      }
+    }
+
+    function confirmTime(time) {
+      const nameInput = document.getElementById('user-name');
+      const name = nameInput?.value.trim() || 'друг';
+      document.getElementById('response').innerHTML = 
+        `Отлично, ${name}! Жду тебя в Синице 29 декабря в ${time} 🐦✨`;
+      
+      hideElement('time-step');
+      hideElement('custom-time-form');
+    }
+
+    function showCustomTime() {
+      showElement('custom-time-form');
+    }
+
+    function submitCustomTime() {
+      const timeInput = document.getElementById('user-time').value;
+      if (!timeInput) {
+        alert('Пожалуйста, укажи время.');
+        return;
+      }
+      confirmTime(timeInput);
+    }
+
+    function showElement(id) {
+      const el = document.getElementById(id);
+      el.style.display = 'block';
+      void el.offsetWidth;
+      el.classList.add('fade-in');
+    }
+
+    function hideElement(id) {
+      const el = document.getElementById(id);
+      el.style.display = 'none';
+      el.classList.remove('fade-in');
+    }
+  </script>
+</body>
+</html>
